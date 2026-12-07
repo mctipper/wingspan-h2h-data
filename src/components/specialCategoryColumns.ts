@@ -22,3 +22,13 @@ export function specialCategoryCells(categories: readonly CategoryScore[]): stri
     return `<td>${tick}</td>`;
   }).join("\n");
 }
+
+/** Ordered special-category ticks for the game detail header; empty slots retain their position. */
+export function specialCategoryTicks(categories: readonly CategoryScore[]): string {
+  const present = new Set(categories.map((c) => c.category));
+  return SPECIAL_CATEGORIES.map(({ name }) => {
+    return present.has(name)
+      ? `<span class="analysis-special-tick" style="color:${SPECIAL_CATEGORY_COLOUR[name]};" title="${name}">✓</span>`
+      : `<span class="analysis-special-tick"></span>`;
+  }).join("");
+}

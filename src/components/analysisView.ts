@@ -5,6 +5,7 @@ import type { PlayerTally } from "@/types/tally";
 import { outcomeStyle } from "@/components/outcome";
 import { escapeHtml } from "@/utils/html";
 import { AXIS_GRID, AXIS_TICKS, Chart, TOOLTIP_THEME } from "@/components/charts/chartTheme";
+import { specialCategoryTicks } from "@/components/specialCategoryColumns";
 
 export interface AnalysisNav {
   prev: string | null;
@@ -106,6 +107,7 @@ export function renderAnalysisView(
         <h2>Game #${gameId}</h2>
         ${nextBtn}
       </div>
+      <div class="analysis-special-ticks">${specialCategoryTicks(categories)}</div>
       <div class="analysis-result">
       <span class="${gameOutcome.winnerClass}">${gameOutcome.label}</span>
       ${tiebreaker ? `<span class="analysis-tiebreaker">(tiebreaker)</span>` : ""}
